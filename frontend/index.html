@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenova AI Studio - AI Content & Poster Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2>Welcome to Zenova AI Studio</h2>
+            <p>Enter your username to get started (free: 10 requests/day)</p>
+            <input type="text" id="usernameInput" placeholder="Enter username..." maxlength="20">
+            <button onclick="login()">Start Creating</button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header>
+            <div class="logo">✨ Zenova AI Studio</div>
+            <div class="user-info">
+                <span id="userDisplay"></span>
+                <span class="usage-badge" id="usageBadge">10/10 left</span>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav>
+            <button class="nav-btn active" data-tab="content" onclick="switchTab('content')">
+                📝 AI Content
+            </button>
+            <button class="nav-btn" data-tab="poster" onclick="switchTab('poster')">
+                🖼️ AI Poster
+            </button>
+        </nav>
+
+        <!-- Content Generator Tab -->
+        <section id="contentTab" class="tab-content active">
+            <div class="tool-selector">
+                <button class="tool-btn active" data-tool="facebook" onclick="selectTool('facebook')">
+                    📘 Facebook Post
+                </button>
+                <button class="tool-btn" data-tool="blog" onclick="selectTool('blog')">
+                    📝 Blog Writer
+                </button>
+                <button class="tool-btn" data-tool="youtube" onclick="selectTool('youtube')">
+                    🎬 YouTube Script
+                </button>
+            </div>
+
+            <div class="input-group">
+                <label id="promptLabel">What do you want to post?</label>
+                <textarea id="contentPrompt" placeholder="Enter your topic or idea..." rows="4"></textarea>
+            </div>
+
+            <button class="generate-btn" onclick="generateContent()">
+                Generate Content
+            </button>
+
+            <div class="output-container hidden" id="contentOutput">
+                <div class="output-header">
+                    <span>Generated Content</span>
+                    <button class="copy-btn" onclick="copyContent()">📋 Copy</button>
+                </div>
+                <div class="output-content" id="generatedContent"></div>
+            </div>
+        </section>
+
+        <!-- Poster Generator Tab -->
+        <section id="posterTab" class="tab-content">
+            <div class="input-group">
+                <label>Describe your poster:</label>
+                <textarea id="imagePrompt" placeholder="E.g., A futuristic city with neon lights at night, cyberpunk style..." rows="4"></textarea>
+            </div>
+
+            <button class="generate-btn" onclick="generateImage()">
+                Generate Poster
+            </button>
+
+            <div class="output-container hidden" id="imageOutput">
+                <div class="output-header">
+                    <span>Generated Poster</span>
+                    <button class="copy-btn" onclick="downloadImage()">⬇️ Download</button>
+                </div>
+                <div class="image-container">
+                    <img id="generatedImage" alt="Generated poster">
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loader"></div>
+            <p>AI is generating...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
